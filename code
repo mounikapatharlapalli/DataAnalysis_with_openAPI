@@ -1,0 +1,31 @@
+import requests
+import pandas as pd
+import matplotlib.pyplot as plt
+from io import StringIO
+
+# ✅ Your Mockaroo API URL
+url = 'https://my.api.mockaroo.com/csv.json?key=cd25de20'
+
+# Step 1: Request CSV data
+response = requests.get(url)
+
+# Step 2: Convert CSV text to DataFrame using StringIO
+csv_data = StringIO(response.text)
+df = pd.read_csv(csv_data)
+
+# Step 3: Preview the data
+print("Sample Data:\n", df.head())
+
+# Step 4: Analysis
+print("Total Employees:", len(df))
+print("Average Salary:", df['salary'].mean())
+print("Departments:\n", df['department'].value_counts())
+
+# Step 5: Visualization
+plt.figure(figsize=(8,5))
+df['salary'].plot(kind='hist', bins=10, color='skyblue', edgecolor='black')
+plt.title('Employee Salary Distribution')
+plt.xlabel('Salary')
+plt.grid(True)
+plt.tight_layout()
+plt.show()
